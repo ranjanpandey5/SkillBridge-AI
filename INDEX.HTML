@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge AI | Career Growth</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo" data-page="home">
+        SkillBridge <span>AI</span>
+    </a>
+
+    <nav>
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="dashboard">Dashboard</a>
+        <a href="#" data-page="roadmap">Roadmap</a>
+    </nav>
+
+    <button class="btn btn-primary" data-page="profile">
+        Get Started
+    </button>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+
+        <div class="hero container">
+
+            <div class="hero-text">
+                <span class="eyebrow">AI-POWERED CAREER PLATFORM</span>
+
+                <h1>Build your skills.<br>
+                    <span>Build your future.</span>
+                </h1>
+
+                <p>
+                    Discover your skill gaps, explore career opportunities,
+                    and get a personalized roadmap to achieve your career goals.
+                </p>
+
+                <button class="btn btn-primary btn-large" data-page="profile">
+                    Start Your Journey →
+                </button>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>AI</strong>
+                        <small>Skill Analysis</small>
+                    </div>
+
+                    <div>
+                        <strong>Career</strong>
+                        <small>Recommendations</small>
+                    </div>
+
+                    <div>
+                        <strong>Personal</strong>
+                        <small>Learning Roadmap</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-card">
+                <div class="preview-top">
+                    <div>
+                        <small>YOUR CAREER DASHBOARD</small>
+                        <h3>Skill Overview</h3>
+                    </div>
+                    <span class="live-dot">● LIVE</span>
+                </div>
+
+                <div class="preview-score">
+                    <div class="circle">
+                        <div>
+                            <strong>72%</strong>
+                            <small>Skills</small>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>Keep growing!</h3>
+                        <p>Every skill brings you closer to your career goal.</p>
+                    </div>
+                </div>
+
+                <div class="preview-skill">
+                    <div class="skill-row">
+                        <span>Python</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress"><div style="width:75%"></div></div>
+                </div>
+
+                <div class="preview-skill">
+                    <div class="skill-row">
+                        <span>Machine Learning</span>
+                        <span>45%</span>
+                    </div>
+                    <div class="progress"><div style="width:45%"></div></div>
+                </div>
+
+                <div class="preview-skill">
+                    <div class="skill-row">
+                        <span>SQL</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="progress"><div style="width:60%"></div></div>
+                </div>
+
+                <div class="ai-tip">
+                    ✦ <strong>AI Insight</strong>
+                    <p>Consistent learning is the key to career growth.</p>
+                </div>
+            </div>
+        </div>
+        <div class="features container">
+            <div class="section-heading">
+                <span class="eyebrow">YOUR CAREER TOOLKIT</span>
+                <h2>Everything you need to grow</h2>
+                <p>Smart tools designed to help you understand and improve your skills.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon purple">✦</div>
+                    <h3>Skill Gap Analysis</h3>
+                    <p>Understand the skills you have and the skills your career requires.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon blue">↗</div>
+                    <h3>Career Roadmap</h3>
+                    <p>Follow a structured learning path to reach your career goals.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green">◎</div>
+                    <h3>Progress Tracking</h3>
+                    <p>Track completed skills and monitor your learning progress.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE PAGE -->
+    <section id="profile" class="page">
+
+        <div class="form-wrapper">
+
+            <div class="section-heading">
+                <span class="eyebrow">PERSONALIZED CAREER ANALYSIS</span>
+                <h2>Create your profile</h2>
+                <p>Enter your details to generate your personalized skill analysis.</p>
+            </div>
+
+            <form id="profileForm" class="profile-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input id="name" type="text"
+                               placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="degree">Degree</label>
+                        <input id="degree" type="text"
+                               placeholder="B.Tech CSE" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Current Year</label>
+                        <select id="year" required>
+                            <option value="">Select year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="career">Target Career</label>
+                        <select id="career" required>
+                            <option value="">Select career</option>
+                            <option>AI/ML Engineer</option>
+                            <option>Software Developer</option>
+                            <option>Data Analyst</option>
+                            <option>Web Developer</option>
+                            <option>Data Scientist</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">Your Current Skills</label>
+                    <textarea id="skills" rows="4"
+                        placeholder="Example: Python, C++, HTML, SQL, communication"></textarea>
+                    <small>Separate skills using commas.</small>
+                </div>
+
+                <button class="btn btn-primary btn-large full-width" type="submit">
+                    Analyze My Skills →
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+
+        <div class="container dashboard-container">
+        <div class="dashboard-heading">
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL DASHBOARD</span>
+                    <h2 id="welcomeText">Welcome, Student!</h2>
+                    <p>Here's your career progress at a glance.</p>
+                </div>
+
+                <button class="btn btn-secondary" data-page="profile">
+                    Edit Profile
+                </button>
+            </div>
+
+            <div id="emptyDashboard" class="empty-state">
+                <h3>Your dashboard is waiting!</h3>
+                <p>Create your student profile to see your skill analysis.</p>
+                <button class="btn btn-primary" data-page="profile">
+                    Create Profile
+                </button>
+            </div>
+
+            <div id="dashboardContent" class="hidden">
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <small>Career Goal</small>
+                        <h3 id="careerStat">-</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <small>Skills Matched</small>
+                        <h3 id="matchedStat">0 / 0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <small>Skill Readiness</small>
+                        <h3 id="readinessStat">0%</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <small>Skills To Learn</small>
+                        <h3 id="missingStat">0</h3>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+                        <h3>Career Skill Analysis</h3>
+                        <p class="muted">Required skills for your selected career.</p>
+                        <div id="skillResults"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Recommended Next Steps</h3>
+                        <p class="muted">Focus on these skills to improve your readiness.</p>
+                        <div id="recommendations"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="page">
+
+        <div class="container roadmap-container">
+
+            <div class="section-heading">
+                <span class="eyebrow">YOUR LEARNING JOURNEY</span>
+                <h2>Career Roadmap</h2>
+                <p>Complete your learning milestones one step at a time.</p>
+            </div>
+
+            <div id="emptyRoadmap" class="empty-state">
+                <h3>No roadmap generated yet.</h3>
+                <p>Create your profile first to generate a career roadmap.</p>
+                <button class="btn btn-primary" data-page="profile">
+                    Create My Roadmap
+                </button>
+            </div>
+
+            <div id="roadmapContent" class="hidden">
+
+                <div class="roadmap-summary panel">
+                    <h3 id="roadmapCareer">Career Roadmap</h3>
+                    <p id="roadmapDescription"></p>
+
+                    <div class="progress">
+                        <div id="roadmapProgressBar"></div>
+                    </div>
+
+                    <p id="roadmapProgressText" class="muted"></p>
+                </div>
+
+                <div id="roadmapList"></div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="logo">SkillBridge <span>AI</span></div>
+    <p>Helping students build skills for tomorrow.</p>
+    
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>

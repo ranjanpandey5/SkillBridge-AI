@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SkillBridge AI gives students a step-by-step learning path to their dream job, with free resources and a progress report.">
+<title>SkillBridge AI | Your path to the job</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="navbar">
+  <a href="#" class="logo" data-page="home">SkillBridge<span>AI</span></a>
+  <nav aria-label="Main">
+    <a href="#" data-page="home">Home</a><a href="#" data-page="dashboard">Progress</a>
+    <a href="#" data-page="path">Learning path</a><a href="#" data-page="resume">Resume</a><a href="#" data-page="admin">Admin</a>
+  </nav>
+  <div class="nav-actions"><button id="navAuth" class="btn btn-primary" data-page="auth">Log in</button></div>
+</header>
+
+<main id="main">
+<section id="home" class="page active">
+  <div class="hero container">
+    <div class="hero-text">
+      <h1>Tell us the job you want. We map every skill, every resource, every week.</h1>
+      <p>Pick a career, list what you already know, and get an ordered learning path with free courses, YouTube searches and AI study prompts. Track your hours and see your progress report grow from zero.</p>
+      <button class="btn btn-primary btn-large" data-page="auth">Build my path</button>
+    </div>
+    <div class="bridge-card" aria-label="Example path">
+      <p class="bridge-title">Example: Software Engineer</p>
+      <div class="bridge-meter"><div class="bridge-fill" style="width:33%"></div></div>
+      <p class="muted">4 of 12 skills done, about 7 weeks at 8 hours a week</p>
+      <div class="chips"><span class="chip known">Python</span><span class="chip known">Git</span><span class="chip known">Problem Solving</span><span class="chip known">Linux</span>
+        <span class="chip gap">Data Structures</span><span class="chip gap">Algorithms</span><span class="chip gap">SQL</span></div>
+      <div class="ai-tip"><strong>Learn next: Data Structures</strong><p>Watch a full course, practise on GeeksforGeeks, then ask an AI tutor to quiz you.</p></div>
+    </div>
+  </div>
+  <div class="container steps">
+    <div class="section-heading"><h2>How it works</h2></div>
+    <ol class="step-grid">
+      <li><span class="step-n">1</span><h3>Create your profile</h3><p>Choose your target career and list the skills you already have.</p></li>
+      <li><span class="step-n">2</span><h3>Follow your path</h3><p>Skills are ordered in four phases, each with videos, a website and an AI prompt.</p></li>
+      <li><span class="step-n">3</span><h3>Log your study time</h3><p>Every session feeds your streak, weekly goal and estimated finish date.</p></li>
+      <li><span class="step-n">4</span><h3>Check your resume</h3><p>Upload a PDF to see which skills it shows and what is missing.</p></li>
+    </ol>
+  </div>
+  <div class="container features"><div class="section-heading"><h2>Careers you can prepare for</h2></div><div id="careerCards" class="feature-grid"></div></div>
+</section>
+
+<section id="auth" class="page">
+  <div class="form-wrapper narrow">
+    <div class="tabs" role="tablist"><button class="tab active" data-tab="login" role="tab">Log in</button><button class="tab" data-tab="register" role="tab">Create account</button></div>
+    <form id="loginForm" class="profile-form">
+      <div class="form-group"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" required></div>
+      <div class="form-group"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary full-width" type="submit">Log in</button><p id="loginMsg" class="admin-message" role="alert"></p>
+    </form>
+    <form id="registerForm" class="profile-form hidden">
+      <div class="form-group"><label for="regName">Full name</label><input id="regName" type="text" maxlength="120" autocomplete="name" required></div>
+      <div class="form-group"><label for="regEmail">Email</label><input id="regEmail" type="email" autocomplete="email" required></div>
+      <div class="form-group"><label for="regPassword">Password</label><input id="regPassword" type="password" minlength="8" autocomplete="new-password" required><small>At least 8 characters. We store your name, email, skills and study progress to build your report.</small></div>
+      <button class="btn btn-primary full-width" type="submit">Create account</button><p id="registerMsg" class="admin-message" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <div class="form-wrapper">
+    <div class="section-heading"><h2>Your profile</h2><p>This sets your career path and your weekly study goal.</p></div>
+    <form id="profileForm" class="profile-form">
+      <div class="form-grid">
+        <div class="form-group"><label for="name">Full name</label><input id="name" type="text" maxlength="120" required></div>
+        <div class="form-group"><label for="degree">Degree</label><input id="degree" type="text" maxlength="120" placeholder="B.Tech CSE"></div>
+        <div class="form-group"><label for="year">Current year</label><select id="year"><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduated</option></select></div>
+        <div class="form-group"><label for="career">Target career</label><select id="career" required><option value="">Select career</option></select></div>
+        <div class="form-group"><label for="weekly">Study hours per week</label><input id="weekly" type="number" min="1" max="80" value="8"></div>
+      </div>
+      <div class="form-group"><label for="skills">Skills you already have</label><textarea id="skills" rows="3" placeholder="Python, SQL, HTML, Git"></textarea><small>Separate with commas. Short forms like JS or ML work. These count as done on your path.</small></div>
+      <button class="btn btn-primary btn-large full-width" type="submit">Save and build my path</button>
+    </form>
+  </div>
+</section>
+
+<section id="dashboard" class="page">
+  <div class="container dashboard-container">
+    <div class="dashboard-heading"><div><h2 id="welcomeText">Your progress</h2><p id="careerLine"></p></div><button class="btn btn-secondary" data-page="profile">Edit profile</button></div>
+    <div id="emptyDashboard" class="empty-state hidden"><h3>Choose your target career</h3><p>Your progress report starts as soon as you pick one.</p><button class="btn btn-primary" data-page="profile">Set up profile</button></div>
+    <div id="dashboardContent" class="hidden">
+      <div class="panel report-top">
+        <div class="ring" id="ring"><div><strong id="ringText">0%</strong><small>job-ready</small></div></div>
+        <div><h3 id="paceTitle"></h3><p id="paceText" class="muted"></p><div id="nextStep" class="next-step"></div></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><small>Skills done</small><h3 id="sDone">0</h3></div><div class="stat-card"><small>Hours studied</small><h3 id="sHours">0</h3></div>
+        <div class="stat-card"><small>Day streak</small><h3 id="sStreak">0</h3></div><div class="stat-card"><small>Weeks to finish</small><h3 id="sEta">0</h3></div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="panel"><h3>Study hours, last 7 days</h3><p class="muted" id="weekNote"></p><div id="weekChart" class="bars"></div></div>
+        <div class="panel"><h3>Progress by phase</h3><div id="phaseBars"></div></div>
+        <div class="panel"><h3>Recent activity</h3><ul id="timeline" class="timeline"></ul></div>
+        <div class="panel"><h3>Other careers that fit your skills</h3><p class="muted">Based on TF-IDF similarity.</p><div id="similarCareers"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path" class="page">
+  <div class="container roadmap-container">
+    <div id="emptyPath" class="empty-state hidden"><h3>No path yet</h3><p>Pick a career to see the skills you need, in order.</p><button class="btn btn-primary" data-page="profile">Choose career</button></div>
+    <div id="pathContent" class="hidden">
+      <div class="panel roadmap-summary"><h2 id="pathTitle"></h2><p id="pathSummary" class="muted"></p><div class="progress"><div id="pathBar"></div></div><p id="pathCount" class="muted"></p>
+        <p class="muted"><a id="pathRoadmap" class="link" target="_blank" rel="noopener">Official career roadmap on roadmap.sh</a></p></div>
+      <div id="phaseList"></div>
+      <div class="panel" style="margin-top:24px"><h3>Portfolio project ideas</h3><ul id="projectList" class="plain"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="resume" class="page">
+  <div class="container admin-container narrow-wide">
+    <div class="section-heading"><h2>Resume analyzer</h2><p>Upload a text-based PDF to see which skills it shows for your target career.</p></div>
+    <div class="panel"><form id="resumeForm">
+      <div class="form-group"><label for="resumeCareer">Target career</label><select id="resumeCareer"></select></div>
+      <div class="form-group"><label for="resumeFile">Resume PDF (max 5 MB)</label><input id="resumeFile" type="file" accept="application/pdf,.pdf" required></div>
+      <button class="btn btn-primary" type="submit">Analyze resume</button></form></div>
+    <div id="resumeResult" class="hidden"></div>
+  </div>
+</section>
+
+<section id="admin" class="page">
+  <div class="container admin-container">
+    <div class="section-heading"><h2>Administrator dashboard</h2><p>Sign in to view all students and their progress.</p></div>
+    <div id="adminLoginPanel" class="panel admin-login"><form id="adminLoginForm">
+      <div class="form-group"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary full-width" type="submit">Sign in</button><p id="adminLoginMessage" class="admin-message" role="alert"></p></form></div>
+    <div id="adminPanel" class="hidden">
+      <div class="dashboard-heading"><div><h2>Overview</h2><p class="muted">All student accounts and progress.</p></div><button id="adminLogout" class="btn btn-secondary">Log out</button></div>
+      <div class="stats-grid"><div class="stat-card"><small>Students</small><h3 id="adminTotal">0</h3></div><div class="stat-card"><small>Average readiness</small><h3 id="adminAverage">0%</h3></div>
+        <div class="stat-card"><small>Active this week</small><h3 id="adminActive">0</h3></div><div class="stat-card"><small>Top career</small><h3 id="adminTop">-</h3></div></div>
+      <div class="panel"><h3>Students</h3><div class="table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Career</th><th>Readiness</th><th>Hours</th><th>Last active</th><th>Joined</th></tr></thead><tbody id="adminStudents"></tbody></table></div><p id="adminDataMessage" class="muted"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer><div class="logo">SkillBridge<span>AI</span></div><p>Helping students build skills for tomorrow.</p></footer>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
